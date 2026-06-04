@@ -4,10 +4,10 @@ import Link from "next/link";
 import { Star, ArrowRight as ArrowRightIcon, FileText } from "lucide-react";
 import { tools } from "@/lib/tools-data";
 import { dashboardStats } from "@/lib/mock-data";
-import * as LucideIcons from "lucide-react";
+import { iconMap } from "@/lib/icon-map";
 
 export default function FavoritesPage() {
-  const icons = LucideIcons as unknown as Record<string, React.ElementType>;
+  const icons = iconMap;
   const favoriteToolsData = tools.filter(t => dashboardStats.favoriteTools.includes(t.slug));
 
   return (

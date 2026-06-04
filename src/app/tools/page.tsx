@@ -6,7 +6,7 @@ import { Search, Grid3X3, FileText, GraduationCap, Sparkles, Wrench, Crown, Arro
 import { tools, categories } from "@/lib/tools-data";
 import { FloatingShapes } from "@/components/ui/FloatingShapes";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import * as LucideIcons from "lucide-react";
+import { iconMap } from "@/lib/icon-map";
 
 const categoryIcons: Record<string, React.ElementType> = {
   all: Grid3X3,
@@ -33,8 +33,7 @@ export default function ToolsPage() {
   }, [activeCategory, searchQuery]);
 
   const getIcon = (iconName: string): React.ElementType => {
-    const icons = LucideIcons as unknown as Record<string, React.ElementType>;
-    return icons[iconName] || FileText;
+    return iconMap[iconName] || FileText;
   };
 
   return (

@@ -7,10 +7,10 @@ import {
 } from "lucide-react";
 import { dashboardStats } from "@/lib/mock-data";
 import { tools } from "@/lib/tools-data";
-import * as LucideIcons from "lucide-react";
+import { iconMap } from "@/lib/icon-map";
 
 export default function DashboardPage() {
-  const icons = LucideIcons as unknown as Record<string, React.ElementType>;
+  const icons = iconMap;
 
   const favoriteToolsData = tools.filter(t =>
     dashboardStats.favoriteTools.includes(t.slug)

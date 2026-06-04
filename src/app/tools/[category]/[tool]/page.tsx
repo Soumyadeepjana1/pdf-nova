@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { getToolBySlug, tools } from "@/lib/tools-data";
 import { FloatingShapes } from "@/components/ui/FloatingShapes";
-import * as LucideIcons from "lucide-react";
+import { iconMap } from "@/lib/icon-map";
 
 export default function ToolPage() {
   const params = useParams();
@@ -32,7 +32,7 @@ export default function ToolPage() {
     );
   }
 
-  const icons = LucideIcons as unknown as Record<string, React.ElementType>;
+  const icons = iconMap;
   const ToolIcon = icons[tool.icon] || FileText;
 
   const relatedTools = tools
@@ -65,12 +65,29 @@ export default function ToolPage() {
     }
   };
 
-  const handleProcess = () => {
+  const handleProcess = async () => {
+    if (files.length === 0) return;
     setIsProcessing(true);
-    setTimeout(() => {
+    
+    try {
+      const formData = new FormData();
+      formData.append("file", files[0]);
+      
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!res.ok) throw new Error("Upload failed");
+
+      // We simulate any tool-specific action from API response here
       setIsProcessing(false);
       setIsComplete(true);
-    }, 2500);
+    } catch (error) {
+      console.error(error);
+      setIsProcessing(false);
+      alert("An error occurred during processing.");
+    }
   };
 
   const handleReset = () => {
