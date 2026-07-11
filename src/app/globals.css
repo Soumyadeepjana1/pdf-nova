@@ -151,6 +151,17 @@ body {
     box-shadow: 0 0 30px rgba(79, 70, 229, 0.2), inset 0 0 30px rgba(79, 70, 229, 0.1);
   }
 
+  /* Shimmer Effect */
+  .shimmer-effect {
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
   /* Floating Shapes */
   .floating-shape {
     position: absolute;
